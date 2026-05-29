@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubra São José do Rio Preto - Guia turístico interativo com pontos turísticos, gastronomia, eventos e experiências inesquecíveis.">
+    <title>Descubra São José do Rio Preto - Turismo</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Descubra Rio Preto</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">Rio Preto</span>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link">Início</a></li>
+                <li><a href="#attractions" class="nav-link">Atrações</a></li>
+                <li><a href="#gastronomy" class="nav-link">Gastronomia</a></li>
+                <li><a href="#events" class="nav-link">Eventos</a></li>
+                <li><a href="#about" class="nav-link">Sobre</a></li>
+                <li><a href="#cta" class="nav-link cta-nav">Planejar Passeio</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-background" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310419663029723729/H3DkKCfukfobCnLepqJpsj/hero-rio-preto-eaDK3ZcK7R5skcWb8ZVWgv.webp')"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Descubra São José do Rio Preto</h1>
+            <p class="hero-subtitle">Cultura, gastronomia, lazer e experiências inesquecíveis no coração do interior paulista</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('attractions').scrollIntoView({ behavior: 'smooth' })">Explorar Atrações</button>
+                <button class="btn btn-secondary" onclick="openItineraryBuilder()">Montar Roteiro</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Deslize para descobrir</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Itinerary Builder Modal -->
+    <div id="itineraryModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeItineraryBuilder()">&times;</span>
+            <h2>Monte seu Passeio</h2>
+            
+            <div class="form-group">
+                <label>Tipo de Passeio</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="type" value="familia"> Família</label>
+                    <label><input type="radio" name="type" value="gastronomia"> Gastronomia</label>
+                    <label><input type="radio" name="type" value="natureza"> Natureza</label>
+                    <label><input type="radio" name="type" value="cultural"> Cultural</label>
+                    <label><input type="radio" name="type" value="noturno"> Noturno</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Duração</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="duration" value="manha"> Manhã</label>
+                    <label><input type="radio" name="duration" value="tarde"> Tarde</label>
+                    <label><input type="radio" name="duration" value="noite"> Noite</label>
+                    <label><input type="radio" name="duration" value="dia-inteiro"> Dia Inteiro</label>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="generateItinerary()">Gerar Sugestões</button>
+
+            <div id="itineraryResults" class="itinerary-results"></div>
+        </div>
+    </div>
+
+    <!-- About City Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Sobre a Cidade</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-number" data-target="173">0</div>
+                    <p class="about-label">Anos de História</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-number" data-target="450000">0</div>
+                    <p class="about-label">Habitantes</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-number" data-target="50">0</div>
+                    <p class="about-label">Pontos Turísticos</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-number" data-target="100">0</div>
+                    <p class="about-label">Restaurantes</p>
+                </div>
+            </div>
+            <p class="about-description">
+                São José do Rio Preto é uma cidade vibrante no interior de São Paulo, conhecida por sua qualidade de vida, 
+                diversidade cultural, economia forte e hospitalidade. A cidade oferece uma perfeita combinação de modernidade 
+                e tradição, com espaços verdes, atividades culturais e gastronômicas de primeira qualidade.
+            </p>
+        </div>
+    </section>
+
+    <!-- Attractions Section -->
+    <section id="attractions" class="attractions-section">
+        <div class="container">
+            <h2 class="section-title">Pontos Turísticos</h2>
+            <div class="attractions-grid">
+                <!-- Represa Municipal -->
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310419663029723729/H3DkKCfukfobCnLepqJpsj/hero-rio-preto-eaDK3ZcK7R5skcWb8ZVWgv.webp')"></div>
+                    <div class="card-content">
+                        <h3>Represa Municipal</h3>
+                        <p class="card-category">Lazer • Natureza</p>
+                        <p class="card-description">Espaço ideal para contemplação, pesca e passeios. Oferece vista panorâmica da cidade e é perfeita para atividades ao ar livre.</p>
+                        <p class="card-time">⏰ Melhor horário: Pôr do sol</p>
+                        <button class="btn btn-small" onclick="addToItinerary('Represa Municipal')">Adicionar ao Roteiro</button>
+                    </div>
+                </div>
+
+                <!-- Zoobotânico -->
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310419663029723729/H3DkKCfukfobCnLepqJpsj/zoobotanico-section-ibXmvmvrsZy6L94novmKx3.webp')"></div>
+                    <div class="card-content">
+                        <h3>Zoobotânico</h3>
+                        <p class="card-category">Família • Educação</p>
+                        <p class="card-description">Espaço amplo com animais exóticos, trilhas ecológicas e atividades educativas. Entrada gratuita e perfeito para todas as idades.</p>
+                        <p class="card-time">⏰ Terça a domingo: 9h às 17h</p>
+                        <button class="btn btn-small" onclick="addToItinerary('Zoobotânico')">Adicionar ao Roteiro</button>
+                    </div>
+                </div>
+
+                <!-- Teatro Municipal Paulo Moura -->
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310419663029723729/H3DkKCfukfobCnLepqJpsj/cultural-events-oNJ5uJMP5gigq9J57bozCE.webp')"></div>
+                    <div class="card-content">
+                        <h3>Teatro Municipal Paulo Moura</h3>
+                        <p class="card-category">Cultura • Entretenimento</p>
+                        <p class="card-description">Arquitetura moderna à beira da Represa. Palco para apresentações teatrais, musicais e eventos culturais de grande porte.</p>
+                        <p class="card-time">⏰ Consulte a programação</p>
+                        <button class="btn btn-small" onclick="addToItinerary('Teatro Municipal')">Adicionar ao Roteiro</button>
+                    </div>
+                </div>
+
+                <!-- Praça Rui Barbosa -->
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310419663029723729/H3DkKCfukfobCnLepqJpsj/praça-rui-barbosa-RMaAJooUM88aLgHsHPPDan.webp')"></div>
+                    <div class="card-content">
+                        <h3>Praça Rui Barbosa</h3>
+                        <p class="card-category">Centro • Lazer</p>
+                        <p class="card-description">Símbolo da identidade rio-pretense com fonte icônica, jardins bem cuidados e calçadão. Perfeita para passeios e encontros.</p>
+                        <p class="card-time">⏰ Aberto 24h</p>
+                        <button class="btn btn-small" onclick="addToItinerary('Praça Rui Barbosa')">Adicionar ao Roteiro</button>
+                    </div>
+                </div>
+
+                <!-- Parque Ecológico -->
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1469022563149-aa64dbd37dae?w=600&h=400&fit=crop')"></div>
+                    <div class="card-content">
+                        <h3>Parque Ecológico Educativo</h3>
+                        <p class="card-category">Natureza • Família</p>
+                        <p class="card-description">Espaço amplo e arborizado com trilhas para caminhadas, playground infantil, tirolesa e áreas de piquenique. Ideal para contato com a natureza.</p>
+                        <p class="card-time">⏰ Terça a domingo: 9h às 17h</p>
+                        <button class="btn btn-small" onclick="addToItinerary('Parque Ecológico')">Adicionar ao Roteiro</button>
+                    </div>
+                </div>
+
+                <!-- Catedral São José -->
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1464207687429-7505649dae38?w=600&h=400&fit=crop')"></div>
+                    <div class="card-content">
+                        <h3>Catedral de São José</h3>
+                        <p class="card-category">Religião • Arquitetura</p>
+                        <p class="card-description">Ícone religioso e arquitetônico da cidade. Espaço de contemplação e beleza arquitetônica com missas regulares.</p>
+                        <p class="card-time">⏰ Missas: Seg-Sex 8h, 12h30, 16h, 19h</p>
+                        <button class="btn btn-small" onclick="addToItinerary('Catedral São José')">Adicionar ao Roteiro</button>
+                    </div>
+                </div>
+
+                <!-- Mercadão Municipal -->
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1488459716781-6f3ee1e28e54?w=600&h=400&fit=crop')"></div>
+                    <div class="card-content">
+                        <h3>Mercadão Municipal</h3>
+                        <p class="card-category">Gastronomia • Cultura</p>
+                        <p class="card-description">Centro de compras tradicionais com produtos locais, frutas, verduras e especialidades gastronômicas. Atmosfera autêntica e vibrante.</p>
+                        <p class="card-time">⏰ Seg-Sáb: 6h às 18h</p>
+                        <button class="btn btn-small" onclick="addToItinerary('Mercadão Municipal')">Adicionar ao Roteiro</button>
+                    </div>
+                </div>
+
+                <!-- Shopping Iguatemi -->
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1567521464027-f127ff144326?w=600&h=400&fit=crop')"></div>
+                    <div class="card-content">
+                        <h3>Shopping Iguatemi</h3>
+                        <p class="card-category">Compras • Entretenimento</p>
+                        <p class="card-description">Moderno shopping com lojas, restaurantes, cinema e áreas de lazer. Perfeito para compras e entretenimento em família.</p>
+                        <p class="card-time">⏰ Seg-Dom: 10h às 22h</p>
+                        <button class="btn btn-small" onclick="addToItinerary('Shopping Iguatemi')">Adicionar ao Roteiro</button>
+                    </div>
+                </div>
+
+                <!-- Swift (Complexo Cultural) -->
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop')"></div>
+                    <div class="card-content">
+                        <h3>Complexo Swift</h3>
+                        <p class="card-category">Cultura • História</p>
+                        <p class="card-description">Espaço cultural e histórico que preserva a memória industrial da cidade. Exposições, eventos e atividades educativas.</p>
+                        <p class="card-time">⏰ Consulte a programação</p>
+                        <button class="btn btn-small" onclick="addToItinerary('Complexo Swift')">Adicionar ao Roteiro</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gastronomy Section -->
+    <section id="gastronomy" class="gastronomy-section">
+        <div class="container">
+            <h2 class="section-title">Gastronomia</h2>
+            <p class="section-subtitle">Sabores autênticos que contam a história de Rio Preto</p>
+            
+            <div class="gastronomy-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310419663029723729/H3DkKCfukfobCnLepqJpsj/gastronomia-section-ADChWQZycs5y8Cpj7hJF3M.webp')"></div>
+
+            <div class="gastronomy-grid">
+                <div class="gastronomy-card">
+                    <div class="gastro-icon">🍧</div>
+                    <h3>Sorvete de Patinho</h3>
+                    <p>Clássico gelado que encanta crianças e adultos há gerações no Parque Cidade da Criança.</p>
+                </div>
+                <div class="gastronomy-card">
+                    <div class="gastro-icon">🍗</div>
+                    <h3>Bolinho de Carne</h3>
+                    <p>Especialidade de bar tradicional no Centro. Receita apetitosa que faz fila de admiradores.</p>
+                </div>
+                <div class="gastronomy-card">
+                    <div class="gastro-icon">🥙</div>
+                    <h3>Comida Árabe</h3>
+                    <p>Quibe, coalhada e homus. Rio Preto é conhecida por abrigar refugiados do Oriente Médio com excelentes restaurantes.</p>
+                </div>
+                <div class="gastronomy-card">
+                    <div class="gastro-icon">🍜</div>
+                    <h3>Comida Nordestina</h3>
+                    <p>Dobradinha, mocotó e rapadura. Sabores autênticos do Nordeste encontram fãs apaixonados em Rio Preto.</p>
+                </div>
+                <div class="gastronomy-card">
+                    <div class="gastro-icon">🍢</div>
+                    <h3>Espetinhos & Hot Dogs</h3>
+                    <p>Encontrados em cada esquina, são a marca registrada das ruas de Rio Preto. Rápidos e deliciosos.</p>
+                </div>
+                <div class="gastronomy-card">
+                    <div class="gastro-icon">🍬</div>
+                    <h3>Doces de Schmitt</h3>
+                    <p>Preparados há 53 anos com frutas colhidas no quintal. Mais de 60 tipos diferentes de doces artesanais.</p>
+                </div>
+            </div>
+
+            <div class="restaurant-highlight">
+                <h3>Restaurantes Recomendados</h3>
+                <div class="restaurant-list">
+                    <div class="restaurant-item">
+                        <h4>Restaurante Jangada</h4>
+                        <p>⭐⭐⭐⭐⭐ (358 avaliações) - Culinária sofisticada em ambiente elegante</p>
+                    </div>
+                    <div class="restaurant-item">
+                        <h4>Coco Bambu</h4>
+                        <p>⭐⭐⭐⭐⭐ (633 avaliações) - Frutos do mar e pratos contemporâneos</p>
+                    </div>
+                    <div class="restaurant-item">
+                        <h4>L'Osteria</h4>
+                        <p>⭐⭐⭐⭐ (345 avaliações) - Autêntica culinária italiana</p>
+                    </div>
+                    <div class="restaurant-item">
+                        <h4>Flor de Albi Bistro</h4>
+                        <p>Essência da gastronomia francesa com pratos sofisticados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="events-section">
+        <div class="container">
+            <h2 class="section-title">Eventos & Festivais</h2>
+            <p class="section-subtitle">Calendário vibrante de celebrações culturais</p>
+
+            <div class="events-image" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310419663029723729/H3DkKCfukfobCnLepqJpsj/cultural-events-oNJ5uJMP5gigq9J57bozCE.webp')"></div>
+
+            <div class="events-timeline">
+                <div class="event-item">
+                    <div class="event-date">Durante o Ano</div>
+                    <h3>Festival Internacional de Teatro (FIT)</h3>
+                    <p>Um dos mais importantes espaços de propostas e reflexões sobre as artes cênicas no Brasil e no mundo.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">Março</div>
+                    <h3>Festa de São José</h3>
+                    <p>Celebração religiosa com procissões, missas solenes e eventos culturais na Catedral.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">Aniversário da Cidade</div>
+                    <h3>Celebração de Rio Preto</h3>
+                    <p>Festividades, shows, gastronomia e homenagens à história e identidade da cidade.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">Fim de Semana</div>
+                    <h3>Eventos Culturais Contínuos</h3>
+                    <p>Música ao vivo, shows, feiras de artesanato, eventos gastronômicos e apresentações culturais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section id="map" class="map-section">
+        <div class="container">
+            <h2 class="section-title">Mapa Interativo</h2>
+            <div class="map-container">
+                <svg class="interactive-map" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background -->
+                    <rect width="800" height="600" fill="#e8f4f8"/>
+                    
+                    <!-- Represa Municipal -->
+                    <circle cx="200" cy="150" r="80" fill="#4a90e2" opacity="0.3" class="map-location" data-name="Represa Municipal" onclick="showMapInfo('Represa Municipal', 'Espaço de lazer e contemplação à beira da água')"/>
+                    <circle cx="200" cy="150" r="8" fill="#1a6b4f" class="map-pin"/>
+                    <text x="200" y="260" text-anchor="middle" font-size="12" fill="#333">Represa Municipal</text>
+
+                    <!-- Zoobotânico -->
+                    <circle cx="500" cy="200" r="70" fill="#4a90e2" opacity="0.3" class="map-location" data-name="Zoobotânico" onclick="showMapInfo('Zoobotânico', 'Parque com animais exóticos e trilhas')"/>
+                    <circle cx="500" cy="200" r="8" fill="#1a6b4f" class="map-pin"/>
+                    <text x="500" y="300" text-anchor="middle" font-size="12" fill="#333">Zoobotânico</text>
+
+                    <!-- Praça Rui Barbosa -->
+                    <circle cx="350" cy="350" r="60" fill="#4a90e2" opacity="0.3" class="map-location" data-name="Praça Rui Barbosa" onclick="showMapInfo('Praça Rui Barbosa', 'Centro histórico com fonte icônica')"/>
+                    <circle cx="350" cy="350" r="8" fill="#1a6b4f" class="map-pin"/>
+                    <text x="350" y="440" text-anchor="middle" font-size="12" fill="#333">Praça Rui Barbosa</text>
+
+                    <!-- Teatro Municipal -->
+                    <circle cx="250" cy="450" r="65" fill="#4a90e2" opacity="0.3" class="map-location" data-name="Teatro Municipal" onclick="showMapInfo('Teatro Municipal', 'Arquitetura moderna à beira da Represa')"/>
+                    <circle cx="250" cy="450" r="8" fill="#1a6b4f" class="map-pin"/>
+                    <text x="250" y="540" text-anchor="middle" font-size="12" fill="#333">Teatro Municipal</text>
+
+                    <!-- Parque Ecológico -->
+                    <circle cx="600" cy="450" r="70" fill="#4a90e2" opacity="0.3" class="map-location" data-name="Parque Ecológico" onclick="showMapInfo('Parque Ecológico', 'Trilhas, playground e tirolesa')"/>
+                    <circle cx="600" cy="450" r="8" fill="#1a6b4f" class="map-pin"/>
+                    <text x="600" y="540" text-anchor="middle" font-size="12" fill="#333">Parque Ecológico</text>
+                </svg>
+                <div id="mapInfo" class="map-info">
+                    <p>Clique nos pontos para mais informações</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Galeria Cinematográfica</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openGalleryModal(this)">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop" alt="Paisagem de Rio Preto">
+                    <div class="gallery-overlay">
+                        <span>Ver Fullscreen</span>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openGalleryModal(this)">
+                    <img src="https://images.unsplash.com/photo-1469022563149-aa64dbd37dae?w=400&h=300&fit=crop" alt="Natureza">
+                    <div class="gallery-overlay">
+                        <span>Ver Fullscreen</span>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openGalleryModal(this)">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop" alt="Cidade">
+                    <div class="gallery-overlay">
+                        <span>Ver Fullscreen</span>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openGalleryModal(this)">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop" alt="Cultura">
+                    <div class="gallery-overlay">
+                        <span>Ver Fullscreen</span>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openGalleryModal(this)">
+                    <img src="https://images.unsplash.com/photo-1488459716781-6f3ee1e28e54?w=400&h=300&fit=crop" alt="Gastronomia">
+                    <div class="gallery-overlay">
+                        <span>Ver Fullscreen</span>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openGalleryModal(this)">
+                    <img src="https://images.unsplash.com/photo-1464207687429-7505649dae38?w=400&h=300&fit=crop" alt="Arquitetura">
+                    <div class="gallery-overlay">
+                        <span>Ver Fullscreen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="gallery-modal">
+        <span class="gallery-close" onclick="closeGalleryModal()">&times;</span>
+        <img id="galleryImage" src="" alt="">
+    </div>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">Depoimentos de Visitantes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Rio Preto superou minhas expectativas! A cidade é linda, acolhedora e oferece experiências incríveis. Voltarei com certeza!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩</div>
+                        <div>
+                            <p class="author-name">Marina Silva</p>
+                            <p class="author-city">São Paulo, SP</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"A gastronomia é sensacional! Cada prato conta uma história. Os restaurantes são de primeira qualidade e o atendimento é excelente."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨</div>
+                        <div>
+                            <p class="author-name">Carlos Mendes</p>
+                            <p class="author-city">Rio de Janeiro, RJ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Levei minha família e todos adoraram! O Zoobotânico é incrível, os parques são lindos e a cidade é muito segura e limpa."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩‍🦰</div>
+                        <div>
+                            <p class="author-name">Juliana Costa</p>
+                            <p class="author-city">Belo Horizonte, MG</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section id="cta" class="cta-section">
+        <div class="cta-background"></div>
+        <div class="cta-content">
+            <h2>Seu próximo destino está mais perto do que você imagina</h2>
+            <p>Comece sua jornada de descoberta em São José do Rio Preto</p>
+            <button class="btn btn-large" onclick="openItineraryBuilder()">Planejar Meu Passeio</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Sobre Rio Preto</h4>
+                    <ul>
+                        <li><a href="#about">História</a></li>
+                        <li><a href="#attractions">Atrações</a></li>
+                        <li><a href="#gastronomy">Gastronomia</a></li>
+                        <li><a href="#events">Eventos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Informações Turísticas</h4>
+                    <ul>
+                        <li><a href="#">Hospedagem</a></li>
+                        <li><a href="#">Transporte</a></li>
+                        <li><a href="#">Mapa da Cidade</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="YouTube">▶</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>📞 (17) 3203-1100</p>
+                    <p>📧 turismo@riopreto.sp.gov.br</p>
+                    <p>📍 Av. Alberto Andaló, 3030<br>Centro, Rio Preto - SP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 São José do Rio Preto Turismo. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
